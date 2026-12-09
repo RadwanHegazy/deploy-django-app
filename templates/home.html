@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+</head>
+<body>
+    
+    <h1>Welcome Back, {{user.full_name}}</h1>
+
+    <form action="{% url 'logout' %}" method="POST">
+        {% csrf_token %}
+        <button>Logout</button>
+    </form>
+
+    <form action="." method="GET">
+        <input type="text" name="search" placeholder="Search in your tasks..." id="">
+        <button>Search</button>
+    </form>
+
+    <a href="?status=IN_PROGRESS">in progress</a>
+    <a href="?status=ACCEPT">Accept</a>
+    <a href="?status=REJECT">Reject</a>
+    <a href="?status=REVIEW">Review</a>
+    <a href="?status=PENDING">Pending</a>
+
+    <h3>Your Tasks</h3>
+    {% for task in tasks%}
+        <p>Created AT : {{task.created_at}}</p>
+        <p>Updated AT : {{task.updated_at}}</p>
+        <textarea name="" id="" disabled>{{task.body}}</textarea>
+        
+        <p>Status : {{task.status}}</p>
+        {% if task.status == 'PENDING' %}
+            <a href="{% url 'mark_progress' task.id %}">Mark In Progress</a>
+        {% elif task.status == "IN_PROGRESS" %}
+            <a href="{% url 'mark_review' task.id %}">Mark Review</a>
+        {% elif task.status == "REJECT" %}
+            <a href="{% url 'mark_progress' task.id %}">Mark In Progress</a>
+            <small>{{task.reject_reason}}</small>
+        {% endif %}
+
+    {% endfor %}
+
+</body>
+</html>
