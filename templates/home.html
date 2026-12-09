@@ -8,6 +8,7 @@
 <body>
     
     <h1>Welcome Back, {{user.full_name}}</h1>
+    <a href="{% url 'profile' %}">Profile</a>
 
     <form action="{% url 'logout' %}" method="POST">
         {% csrf_token %}

@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from .forms import EmployeeRegisterForm
 from django.contrib import messages
 from users.models import User
+from django.contrib.auth.decorators import login_required
 
 def register (request) : 
     form = EmployeeRegisterForm()
@@ -21,3 +22,8 @@ def register (request) :
             messages.error(request,'Invalid Data')
 
     return render(request, 'register.html', context)
+
+
+@login_required
+def profile (request) : 
+    return render(request, 'profile.html')
